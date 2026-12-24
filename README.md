@@ -2,6 +2,21 @@
 
 打开 `practice.txt`。练习开始时，`main` 的文件只有一行 **1111111111111**。打开[示例分支的对比页](https://github.com/RubberBand123/git-branch-playground/compare/main...example/add-222)，可以看到示例分支多了一行 **2222222222222**。
 
+## 练习分支图
+
+下面是四条练习分支的创建关系。每条连线指向从该分支创建的新分支。
+
+```mermaid
+flowchart TD
+    start["main 的起始提交"] --> one["1"]
+    one --> left["1-1"]
+    one --> right["1-2"]
+    right --> endBranch["1-2-1"]
+```
+
+从 [1 对比 1-2-1](https://github.com/RubberBand123/git-branch-playground/compare/1...1-2-1) 可以看到右边两层累积的改动。
+
+
 ## 在 GitHub 网页上练习
 
 1. 在仓库首页点击左上的 **main** 分支下拉框，输入 **practice/add-222**，选择从 **main** 创建该分支。创建时，新分支和 `main` 指向同一个提交。
