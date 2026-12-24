@@ -1,61 +1,11 @@
-# Git 分支练习
+# GitHub 分支练习
 
-这个仓库用一份菜单演示 Git 分支。分支是一个指向提交的名字。建分支时，新分支从当前提交出发。在新分支上提交时，只有新分支的指针随之移动。
+打开 `practice.txt`。练习开始时，`main` 的文件只有一行 **1111111111111**。打开[示例分支的对比页](https://github.com/RubberBand123/git-branch-playground/compare/main...example/add-222)，可以看到示例分支多了一行 **2222222222222**。
 
-## 看一条已有的分支
+## 在 GitHub 网页上练习
 
-```powershell
-git clone https://github.com/RubberBand123/git-branch-playground.git
-cd git-branch-playground
-git branch -a
-git log --oneline --graph --all
-git diff main origin/feature/add-lemonade -- menu.txt
-```
-
-`main` 有 Coffee 和 Tea。示例分支 `feature/add-lemonade` 多了一行 Lemonade。`origin/feature/add-lemonade` 是本地记录的远端分支位置，运行 `git fetch origin` 可以更新它。
-
-## 亲手走一遍
-
-1. 从 `main` 创建并切换到一个新分支。
-
-   ```powershell
-   git switch main
-   git switch -c feature/add-cocoa
-   git branch --show-current
-   ```
-
-2. 给菜单加一行，把改动提交到当前分支。
-
-   ```powershell
-   Add-Content -Path menu.txt -Value 'Cocoa'
-   git diff -- menu.txt
-   git add menu.txt
-   git commit -m "Add cocoa to the menu"
-   ```
-
-3. 切回 `main`，看一眼合并前的菜单，再把练习分支合进来。
-
-   ```powershell
-   git switch main
-   Get-Content menu.txt
-   git merge feature/add-cocoa
-   Get-Content menu.txt
-   ```
-
-   合并前有 Coffee 和 Tea，合并后多了一行 Cocoa。如果 `main` 在这期间没有新增提交，Git 会把 `main` 直接移到练习分支的最新提交。这叫快进合并。
-
-4. 想在 GitHub 上看到合并后的菜单，就把更新后的 `main` 推上去。
-
-   ```powershell
-   git push origin main
-   ```
-
-## 用 GitHub 做一次代码审查
-
-下一次练习时选一个新分支名。完成第 2 步后，把下面命令的分支名换成你使用的名字，再推送分支。
-
-```powershell
-git push -u origin feature/add-cocoa
-```
-
-在 GitHub 发起 Pull Request，选择目标分支（base）为 `main`，来源分支（compare）为你的练习分支。在 Files changed 检查差异，然后在 GitHub 上合并。回到本地运行 `git switch main` 和 `git pull --ff-only` 更新本地的 `main`。也可以第一次就走这个流程，在第 2 步提交之后从这里继续。
+1. 在仓库首页点击左上的 **main** 分支下拉框，输入 **practice/add-222**，选择从 **main** 创建该分支。创建时，新分支和 `main` 指向同一个提交。
+2. 确认分支下拉框显示 **practice/add-222**。打开 `practice.txt`，点击铅笔图标，保留第一行，在下一行写 **2222222222222**。点击 **Commit changes**，提交到当前练习分支。
+3. 切回 **main**，打开同一个文件。它现在仍只有 **1111111111111**。切回练习分支，文件就有两行。
+4. 点 **Pull requests → New pull request**。将 **base** 设为 **main**，将 **compare** 设为 **practice/add-222**。确认差异只新增第二行，再点 **Create pull request**。
+5. 在 Pull Request 页面点击 **Merge pull request**，然后确认合并。回到 **main** 查看 `practice.txt`，两行数字都在了。
